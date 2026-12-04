@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bus Ticketing & Payment System</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0f0f0f;color:#fff;padding:20px}
+h1{margin-bottom:15px} h1 span{color:#ff6600}
+.search{display:flex;gap:10px;margin:15px 0}
+.search input,.search select{padding:12px;border-radius:8px;border:none;flex:1;background:#222;color:#fff}
+.card{background:#1e1e1e;border-radius:12px;padding:15px;margin-bottom:15px;display:flex;gap:15px;justify-content:space-between;align-items:center}
+.price{color:#00e676;font-size:20px;font-weight:bold}
+button{background:#ff6600;color:#fff;border:none;padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);justify-content:center;align-items:center}
+.modal-box{background:#222;padding:20px;border-radius:12px;width:90%;max-width:400px}
+.modal-box input,.modal-box select{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:none}
+.success{color:#00e676;text-align:center}
+</style>
+</head>
+<body>
+
+<h1>🚌 Bus <span>Ticketing</span></h1>
+<p>Cloud-Native Booking + Secure Payment</p>
+
+<div class="search">
+<input id="from" placeholder="From - e.g. Vijayawada">
+<input id="to" placeholder="To - e.g. Hyderabad">
+<input type="date" id="date">
+<button onclick="searchBus()">Search</button>
+</div>
+
+<div id="busList"></div>
+
+<!-- Payment Modal -->
+<div class="modal" id="payModal">
+<div class="modal-box">
+<h2 id="modalTitle">Book Ticket</h2>
+<input id="pname" placeholder="Full Name" required>
+<input id="pphone" placeholder="Phone Number" required>
+<select id="payMethod">
+<option value="UPI">UPI - GPay / PhonePe</option>
+<option value="Card">Debit / Credit Card</option>
+<option value="NetBanking">Net Banking</option>
+</select>
+<input id="payDetail" placeholder="UPI ID / Card Number">
+<p id="totalText"></p>
+<button onclick="payNow()" style="width:100%">Pay Securely 
